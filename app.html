@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch a Fish!</title>
+
+    <style>body {
+    margin: 0;
+    padding: 30px 16px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: #F4FBFF;
+    background-color: #062A3A;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #FFD166;
+    color: #073B4C;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#gameArea {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 360px;
+    margin: 24px auto;
+    overflow: hidden;
+    border: 4px solid #A8DADC;
+    border-radius: 18px;
+    background: linear-gradient(#38A8C1, #075985);
+}
+   .fish {
+    position: absolute;
+    top: 130px;
+    left: 45%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 48px;
+    cursor: pointer;
+} 
+    </style>
+</head>
+<body>
+    <h1>Catch a Fish!</h1>
+    <p>Click the fish to catch it and earn points!</p>
+
+    <p>
+        Score: <span id="score">0</span>
+        &nbsp; | &nbsp;
+        Time: <span id="timer">30</span>
+    </p>
+
+    <button id="startButton" type="button">Start Game</button>
+    <p id="gameMessage">Click Start Game to begin!</p>
+    <div id="gameArea">
+    <button id="fish" class="fish" type="button" aria-label="Catch the fish">🐠</button>
+    </div>
+    
+    <script>
+      const fish = document.getElementById("fish");
+const scoreDisplay = document.getElementById("score");
+const timerDisplay = document.getElementById("timer");
+const startButton = document.getElementById("startButton");
+const gameMessage = document.getElementById("gameMessage");
+let score = 0;
+let timeLeft = 30;
+let gameRunning = false;
+let bonusFish = false;
+let timerInterval;
+
+fish.addEventListener("click", function () {
+    if (!gameRunning) return;
+
+    if (bonusFish) {
+        score = score + 5;
+        gameMessage.textContent = "Bonus fish! +5 points!";
+    } else {
+        score = score + 1;
+        gameMessage.textContent = "Nice catch! +1 point.";
+    }
+
+    scoreDisplay.textContent = score;
+
+    bonusFish = Math.random() < 0.2;
+
+    if (bonusFish) {
+        fish.textContent = "🌟🐠";
+        fish.setAttribute("aria-label", "Catch the bonus fish for five points");
+    } else {
+        fish.textContent = "🐠";
+        fish.setAttribute("aria-label", "Catch the fish");
+    }
+
+    fish.style.left = Math.random() * 80 + "%";
+    fish.style.top = Math.random() * 70 + "%";
+});
+
+startButton.addEventListener("click", function () {
+    clearInterval(timerInterval);
+
+    score = 0;
+    timeLeft = 30;
+    gameRunning = true;
+    bonusFish = false;
+    fish.textContent = "🐠";
+    scoreDisplay.textContent = score;
+    timerDisplay.textContent = timeLeft;
+    gameMessage.textContent = "Catch as many fish as you can!";
+
+    timerInterval = setInterval(function () {
+        timeLeft = timeLeft - 1;
+        timerDisplay.textContent = timeLeft;
+
+        if (timeLeft === 0) {
+            clearInterval(timerInterval);
+            gameRunning = false;
+            gameMessage.textContent =
+                "Time's up! Your final score is " + score + " points.";
+        }
+    }, 1000);
+});
+    </script>
+</body>
+</html> 

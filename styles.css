@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    color: #17324D;
+    background-color: #EAF4F4;
+    margin: 30px;
+}
+.page-header {
+    background-color: #0b1354;
+    color: white;
+    padding: 24px;
+    text-align: center;
+}
+
+.page-header a {
+    color: white;
+}
+.overview {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.overview img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto 0;
+}
+.planning-section {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.planning-section li {
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+main {
+    max-width: 900px;
+    margin: 24px auto;
+}
+
+main section {
+    background-color: white;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+main h2 {
+    color: #0B1354;
+    border-bottom: 2px solid #A8DADC;
+    padding-bottom: 8px;
+}
+
+article {
+    margin-bottom: 24px;
+}
