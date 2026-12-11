@@ -9,6 +9,7 @@ body {
     color: white;
     padding: 24px;
     text-align: center;
+    font-size: 26px;
 }
 
 .page-header a {
@@ -56,4 +57,25 @@ main h2 {
 
 article {
     margin-bottom: 24px;
+}
+.site-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    background-color: #0B1354;
+    border-radius: 8px;
+}
+
+.site-nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus {
+    text-decoration: underline;
 }

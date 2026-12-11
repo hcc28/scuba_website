@@ -11,7 +11,7 @@
     text-align: center;
     font-family: Arial, sans-serif;
     color: #F4FBFF;
-    background-color: #062A3A;
+    background-color: #040b2c;
 }
 
 h1 {
@@ -23,7 +23,7 @@ button {
     border: 0;
     border-radius: 8px;
     background-color: #FFD166;
-    color: #073B4C;
+    color: #1a46b4;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
@@ -50,9 +50,32 @@ button {
     font-size: 48px;
     cursor: pointer;
 } 
+.site-nav {
+    display: flex;
+    justify-content: center;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    background-color: #0B1354;
+    border-radius: 8px;
+}
+
+.site-nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus {
+    text-decoration: underline;
+}
     </style>
 </head>
+
 <body>
+    <nav class="site-nav" aria-label="Page navigation">
+    <a href="index.html">Back to Scuba Page</a>
+    </nav>
     <h1>Catch a Fish!</h1>
     <p>Click the fish to catch it and earn points!</p>
 
